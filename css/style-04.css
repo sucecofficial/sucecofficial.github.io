@@ -1,0 +1,18 @@
+
+.adm-lbl{font:10px 'IBM Plex Sans',sans-serif;letter-spacing:1px;color:#8c88b4;margin:14px 8px 6px}
+.adm-n{font-style:normal;float:right;background:#B3379F;color:#fff;border-radius:10px;padding:0 7px;font-size:11px}.adm-side a.on .adm-n{background:#fff;color:#241A6E}
+.adm-todo{padding:8px 0;border-bottom:1px solid #f0edfb;font-size:14px}.adm-todo .btn{float:right;margin:0}
+@media(max-width:760px){#adm-nav{display:flex;flex-wrap:wrap;gap:4px;width:100%}.adm-lbl{display:none}}
+body.adm,body.adm *{-webkit-user-select:text;user-select:text}
+
+/* v45: flat side-view buses in old bus slots, behind hero copy; instant EN/Bangla */
+.oh .o-hbg{z-index:0}.oh .o-hero .o-w{position:relative;z-index:2}
+#lang-wrap{display:inline-flex;margin-left:8px;border:1px solid #6B5CD6;border-radius:999px;overflow:hidden;vertical-align:middle}
+#lang-wrap button,#lang-float button{border:0;background:transparent;color:#CFC8F7;padding:7px 10px;font:600 12.5px 'IBM Plex Sans','Hind Siliguri',sans-serif;cursor:pointer}
+#lang-wrap button.on,#lang-float button.on{background:#B3379F;color:#fff}
+html:not([data-theme="dark"]) #lang-wrap{border-color:#b9b2e0}html:not([data-theme="dark"]) #lang-wrap button{color:#3a3670}
+html:not([data-theme="dark"]) #lang-wrap button.on{color:#fff}
+#lang-float{display:none;position:fixed;left:14px;bottom:14px;z-index:9998;border:1px solid #6B5CD6;border-radius:999px;overflow:hidden;background:rgba(17,12,58,.92);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+body.adm #lang-float{display:inline-flex} body:has(.adm-shell) #lang-float{display:none!important} .adm-lang{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px} .adm-lang>span:first-child{font:600 10px 'IBM Plex Sans',sans-serif;letter-spacing:1.5px;color:#b4a8d0} .adm-lang .adm-lang-btns{display:inline-flex;border:1px solid rgba(220,178,255,.55);border-radius:999px;overflow:hidden} .adm-lang button{border:0;background:transparent;color:#CFC8F7;padding:6px 12px;font:600 12.5px 'IBM Plex Sans','Hind Siliguri',sans-serif;cursor:pointer} .adm-lang button.on{background:#B3379F;color:#fff}
+html[lang="bn"] body,html[lang="bn"] button,html[lang="bn"] input,html[lang="bn"] select,html[lang="bn"] textarea{font-family:'Hind Siliguri','Noto Sans Bengali','IBM Plex Sans',sans-serif}
+@media(max-width:820px){.oh .o-bus{opacity:.92}}

@@ -1,0 +1,12 @@
+
+/* ===== WHITE TRANSPARENT HEADER ===== */
+header.top,header.top.scrolled{background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);border-bottom:1px solid rgba(36,26,110,.12)!important;box-shadow:0 2px 14px rgba(36,26,110,.06)!important}
+.brand{color:#110C3A!important}
+nav.menu a{color:#3a3670!important}nav.menu a:hover{color:#110C3A!important;background:#f1eefc}
+nav.menu a.on{background:#ece9fb!important;color:#241A6E!important}
+nav.menu a.adminbtn{background:#B3379F!important;color:#fff!important}
+nav.menu a.userbtn{background:#241A6E!important;color:#fff!important}
+.burger{border-color:#cfc9ee!important;color:#110C3A!important}.burger svg{stroke:#110C3A}
+@media(max-width:1100px){nav.menu{background:rgba(255,255,255,.97)!important;border-bottom:1px solid #e6e2f7!important}}
+.pmrow img{height:38px!important;width:96px!important;image-rendering:auto}
+.pgc{max-width:860px;margin:0 auto;line-height:1.7}.pgc img{max-width:100%;height:auto;border-radius:10px}

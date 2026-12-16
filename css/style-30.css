@@ -1,0 +1,6 @@
+/* v170 contact layout: Follow+Contact stacked left, Emergency right same top level */
+.oh #s-contact .o-contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch}
+.oh #s-contact .o-contact-left{display:flex;flex-direction:column;gap:30px;min-width:0}
+.oh #s-contact .o-sos{margin:0!important;width:100%;max-width:none;justify-self:stretch;align-self:stretch;height:100%;box-sizing:border-box;padding:26px}
+.oh #s-contact .o-sos p{line-height:1.9}
+@media(max-width:820px){.oh #s-contact .o-contact-grid{grid-template-columns:1fr}.oh #s-contact .o-sos{height:auto}}

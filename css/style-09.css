@@ -1,0 +1,19 @@
+
+/* ===== v3: same layout on phone and laptop, glass login, left admin drawer ===== */
+html,body{max-width:100%;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+.oh,.oh .o-hero,main#app{max-width:100%;overflow-x:clip}
+.oh .o-cap{white-space:nowrap;max-width:calc(100% - 40px);text-align:right}
+/* admin / student / teacher menu: opens as a full-height panel on the LEFT, never in the middle */
+.adm-shell.open .adm-side{top:0!important;left:0!important;transform:none!important;width:340px!important;max-width:90%!important;height:100vh!important;max-height:100vh!important;border-radius:0 26px 26px 0!important;padding:20px 16px!important;overflow-y:auto;animation:admIn .22s ease-out}
+@keyframes admIn{from{transform:translateX(-28px);opacity:.4}to{transform:none;opacity:1}}
+.adm-pad{max-width:none;margin:0}
+/* transparent glass login box (admin, student, teacher) */
+.adm-login{min-height:calc(100vh - 64px);background:radial-gradient(700px 360px at 85% 10%,rgba(179,55,159,.45),transparent 70%),linear-gradient(135deg,#4560d6 0%,#3A2A9C 35%,#241A6E 65%,#110C3A 100%)}
+.adm-login .f{background:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.38)!important;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:0 22px 60px rgba(5,3,15,.45),inset 0 1px 0 rgba(255,255,255,.4)!important;color:#fff;width:440px;max-width:94vw;padding:30px;border-radius:24px}
+.adm-login .f h2,.adm-login .f h3,.adm-login .f label{color:#fff!important}
+.adm-login .f p,.adm-login .f .muted{color:#ddd7ff!important}
+.adm-login .f input{background:rgba(255,255,255,.15)!important;border:1px solid rgba(255,255,255,.32)!important;color:#fff!important}
+.adm-login .f input::placeholder{color:#cfc8f5}
+.adm-login .f a{color:#F6C6EE}
+.adm-login .f a.btn.alt{color:#fff!important;border-color:rgba(255,255,255,.45)!important}

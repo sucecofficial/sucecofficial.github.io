@@ -1,0 +1,10 @@
+/* v163 section heads: icon on headline line, eyebrow directly above headline */
+.oh .o-head{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:14px;row-gap:0;align-items:center}
+.oh .o-head.o-head-noic{grid-template-columns:minmax(0,1fr)}
+.oh .o-head>.o-hic{grid-column:1;grid-row:2;align-self:center;margin:0}
+.oh .o-head-txt{display:contents}
+.oh .o-head .o-eyebrow{grid-column:2;grid-row:1;align-self:end;margin:0 0 5px}
+.oh .o-head h2{grid-column:2;grid-row:2;align-self:center;margin:0}
+.oh .o-head .o-sub{grid-column:2;grid-row:3;margin:7px 0 0}
+.oh .o-head.o-head-noic .o-eyebrow,.oh .o-head.o-head-noic h2,.oh .o-head.o-head-noic .o-sub{grid-column:1}
+@media(max-width:560px){.oh .o-head{column-gap:11px}}

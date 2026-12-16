@@ -1,0 +1,6 @@
+
+/* committee social icons: official logos, bottom-left of each card */
+.oh .o-pp.pst{width:100%;height:auto;border-radius:12px;aspect-ratio:auto}.oh .o-pp.pst img{width:100%;height:auto;object-fit:contain;border-radius:12px}
+.sic{width:26px;height:26px;display:block;object-fit:contain}
+.soc,.o-tl2{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap}
+.soc a:has(.sic),.o-tl2 a:has(.sic){background:none!important;padding:0!important;border:0!important;box-shadow:none!important;min-width:0}

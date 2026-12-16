@@ -1,0 +1,7 @@
+/* v159 preview icons exact: 46px chip radius13 gradient 21px glyph */
+.oh section:not(.o-hero) .o-ic,.oh section:not(.o-hero) .o-hic,#app .sec .o-ic,#app .sec .o-hic{width:46px!important;height:46px!important;flex:0 0 46px;border-radius:13px!important;background:linear-gradient(135deg,#5b2ee5,#c2189e)!important;color:#fff!important;display:grid!important;place-items:center;font-size:21px!important;line-height:1;margin-bottom:14px;box-shadow:none}
+.oh section:not(.o-hero) .o-head .o-hic,.oh section:not(.o-hero) h3 .o-hic{margin-bottom:0}
+.oh .o-faq summary .o-hic{width:46px!important;height:46px!important;flex:0 0 46px;border-radius:13px!important}
+.o-gly{font-size:21px;line-height:1;color:#fff;font-family:'IBM Plex Sans',sans-serif}
+.oh section:not(.o-hero) .o-lnk a .o-gly{color:#e754c8}
+.oh section:not(.o-hero) .o-lnk a:hover .o-gly{color:#fff}

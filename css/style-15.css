@@ -1,0 +1,22 @@
+
+/* ===== v49: search bar colours back to original (v38), day + night ===== */
+/* Panel search pill: original translucent white on the dark purple rail, both modes */
+.adm-shell.open .adm-sr{border:1px solid rgba(255,255,255,.2)!important;background:rgba(255,255,255,.08)!important;color:#fff!important}
+.adm-sr svg{stroke:#d8d0ee!important}
+.adm-sr input,.adm-sr input[type="search"],#adm-ms{border:0!important;background:transparent!important;color:#fff!important;outline:0!important;box-shadow:none!important}
+.adm-sr input::placeholder,#adm-ms::placeholder{color:#cfc8f5!important;opacity:1}
+.adm-shell.open .adm-sr:focus-within{border-color:rgba(220,178,255,.75)!important;box-shadow:0 0 0 3px rgba(179,55,159,.28)}
+.panel-search-clear{color:#d8d0ee!important;background:transparent!important}
+.panel-search-clear:focus-visible,.panel-search-item:focus-visible{outline:3px solid rgba(220,178,255,.85);outline-offset:2px}
+/* Results dropdown: original rail purple, not navy */
+.panel-search-results{border:1px solid rgba(220,178,255,.55)!important;background:linear-gradient(155deg,rgba(115,74,157,.96),rgba(22,17,49,.97) 50%,rgba(79,39,145,.96))!important;color:#fff!important}
+.panel-search-item{background:transparent!important;color:#fff!important;border-bottom:1px solid rgba(255,255,255,.12)!important}
+.panel-search-item:hover,.panel-search-item.active{background:rgba(193,104,255,.24)!important}
+.panel-search-item small{color:#d8d0ee!important}
+.panel-search-kind{border-color:rgba(255,255,255,.35)!important;color:#eae5fa!important}
+.panel-search-empty{color:#d8d0ee!important}
+/* Content search inputs: original white field, light border, dark text, both modes */
+input[type="search"],#q,#aq,#atq,#mq,#cp-q,#bl-q{background:#fff!important;color:#1b1740!important;border:1px solid #cdd5e4!important}
+#aq,#atq{border-color:#dde3f0!important}
+input[type="search"]::placeholder,#q::placeholder,#aq::placeholder,#atq::placeholder,#mq::placeholder,#cp-q::placeholder,#bl-q::placeholder{color:#6a6790!important;opacity:1}
+input[type="search"]:focus,#q:focus,#aq:focus,#atq:focus,#mq:focus,#cp-q:focus,#bl-q:focus{border-color:#3A2A9C!important;outline:2px solid rgba(58,42,156,.18)!important;outline-offset:1px}

@@ -1,0 +1,1 @@
+html{background:#0f0c29}body{background:#0f0c29}html:not(.sucec-ready) #app,html:not(.sucec-ready) header.top{opacity:0;visibility:hidden}#app,header.top{transition:opacity .18s ease}html.sucec-ready #app,html.sucec-ready header.top{opacity:1;visibility:visible}

@@ -1,0 +1,3 @@
+
+try{var sucecSavedTheme=localStorage.getItem('sucec-theme');document.documentElement.dataset.theme=(sucecSavedTheme==='dark'||sucecSavedTheme==='light')?sucecSavedTheme:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){document.documentElement.dataset.theme='light';}
+window.__sucecReveal=function(){document.documentElement.classList.add('sucec-ready')};setTimeout(window.__sucecReveal,1500);document.addEventListener('DOMContentLoaded',function(){setTimeout(window.__sucecReveal,900)});

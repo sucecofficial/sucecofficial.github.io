@@ -1,0 +1,41 @@
+
+/* ===== v48: original transparent home bar (night original, day daylight colours) ===== */
+header.top,header.top.scrolled{height:64px;-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6)}
+header.top .wrap{height:64px}
+/* Night: transparent over the original purple/pink hero */
+html[data-theme="dark"] header.top,html[data-theme="dark"] header.top.scrolled{background:rgba(17,12,58,.38)!important;border-bottom:1px solid rgba(255,255,255,.14)!important;box-shadow:0 2px 14px rgba(5,3,15,.18)!important}
+html[data-theme="dark"] .brand{color:#fff!important}
+html[data-theme="dark"] nav.menu a{color:#E6E1FF!important}
+html[data-theme="dark"] nav.menu a:hover{color:#fff!important;background:rgba(255,255,255,.12)!important}
+html[data-theme="dark"] nav.menu a.on{color:#fff!important;background:rgba(179,55,159,.38)!important}
+html[data-theme="dark"] nav.menu a.adminbtn{background:#B3379F!important;color:#fff!important;text-decoration:none}
+html[data-theme="dark"] nav.menu a.adminbtn:hover{background:#c846b3!important}
+html[data-theme="dark"] nav.menu a.joinbtn{background:#B3379F!important;color:#fff!important}
+html[data-theme="dark"] nav.menu a.joinbtn:hover{background:#c846b3!important}
+html[data-theme="dark"] nav.menu a.userbtn{background:rgba(255,255,255,.14)!important;color:#fff!important}
+html[data-theme="dark"] #lang-wrap{border-color:rgba(255,255,255,.38)!important;background:rgba(17,12,58,.25)}
+html[data-theme="dark"] #lang-wrap button{color:#E6E1FF!important}
+html[data-theme="dark"] #lang-wrap button.on{background:#B3379F!important;color:#fff!important}
+html[data-theme="dark"] .burger{border-color:rgba(255,255,255,.38)!important;color:#fff!important;background:rgba(17,12,58,.25)}
+html[data-theme="dark"] .burger svg{stroke:#fff!important}
+/* Day: same transparent bar, original white translucent + dark text */
+html:not([data-theme="dark"]) header.top,html:not([data-theme="dark"]) header.top.scrolled{background:rgba(255,255,255,.72)!important;border-bottom:1px solid rgba(36,26,110,.12)!important;box-shadow:0 2px 14px rgba(36,26,110,.06)!important}
+html:not([data-theme="dark"]) .brand{color:#110C3A!important}
+html:not([data-theme="dark"]) nav.menu a{color:#3a3670!important}
+html:not([data-theme="dark"]) nav.menu a:hover{color:#110C3A!important;background:#f1eefc!important}
+html:not([data-theme="dark"]) nav.menu a.on{color:#241A6E!important;background:#ece9fb!important}
+html:not([data-theme="dark"]) nav.menu a.adminbtn{background:#B3379F!important;color:#fff!important;text-decoration:none}
+html:not([data-theme="dark"]) nav.menu a.adminbtn:hover{background:#c846b3!important}
+html:not([data-theme="dark"]) nav.menu a.joinbtn{background:#B3379F!important;color:#fff!important}
+html:not([data-theme="dark"]) nav.menu a.joinbtn:hover{background:#c846b3!important}
+html:not([data-theme="dark"]) nav.menu a.userbtn{background:#241A6E!important;color:#fff!important}
+html:not([data-theme="dark"]) #lang-wrap{border-color:#c9c2ec!important;background:rgba(255,255,255,.35)}
+html:not([data-theme="dark"]) #lang-wrap button{color:#3a3670!important}
+html:not([data-theme="dark"]) #lang-wrap button.on{background:#B3379F!important;color:#fff!important}
+html:not([data-theme="dark"]) .burger{border-color:#cfc9ee!important;color:#110C3A!important;background:rgba(255,255,255,.35)}
+html:not([data-theme="dark"]) .burger svg{stroke:#110C3A!important}
+@media(max-width:1100px){
+ nav.menu{top:64px;-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6)}
+ html[data-theme="dark"] nav.menu{background:rgba(17,12,58,.92)!important;border-bottom:1px solid rgba(255,255,255,.14)!important}
+ html:not([data-theme="dark"]) nav.menu{background:rgba(255,255,255,.94)!important;border-bottom:1px solid rgba(36,26,110,.12)!important}
+}

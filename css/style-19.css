@@ -1,0 +1,5 @@
+
+/* v116: panel top flush, day dark-stat text readable */
+body.adm #app,body.adm.banner-page #app,body.adm.hero-page #app{padding-top:0!important;margin-top:0!important}
+body.adm .adm-shell,body.adm .adm-main,body.adm .adm-top{margin-top:0!important}
+html:not([data-theme="dark"]) body.adm .stat.dk small,html:not([data-theme="dark"]) body.adm .stat.dk b,html:not([data-theme="dark"]) body.adm .stat.dk i{color:#1b1740!important}

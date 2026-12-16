@@ -1,0 +1,14 @@
+
+/* v5: ID card never cuts, one-line position, chip picker */
+.ic2{height:auto!important;min-height:540px}
+.ic2 .h>div:nth-child(2){flex:1;min-width:0}
+.ic2 .h b{font-size:13px;line-height:1.25}
+.ic2 .bdg{flex-shrink:0}
+.ic2 .pvt{white-space:nowrap;display:inline-block}
+.ic2 .ps{white-space:nowrap}
+.ic2 .cn a{display:block;line-height:0}
+.ic2 .cn span{background:none;width:auto;height:auto}
+.ic2 .cn .sic{width:26px;height:26px}
+.chips .chl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.chp{display:inline-flex;align-items:center;gap:6px;background:#efe9ff;color:#241A6E;border:1px solid #d9cffb;border-radius:999px;padding:4px 6px 4px 12px;font:600 12px 'IBM Plex Sans',sans-serif}
+.chp button{border:0;background:#241A6E22;color:#241A6E;width:18px;height:18px;border-radius:50%;cursor:pointer;line-height:1;padding:0}

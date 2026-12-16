@@ -1,0 +1,10 @@
+
+/* v6: nav fits on phone / small laptop */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+header.top .wrap{overflow:visible}
+@media(min-width:1101px) and (max-width:1500px){header.top .wrap{padding-left:12px;padding-right:12px}.brand{font-size:14px;gap:8px;min-width:0}nav.menu{gap:0}nav.menu a{padding:7px 7px;font-size:12.5px}nav.menu a.adminbtn{margin-left:4px;padding:8px 11px}nav.menu a.userbtn{margin-left:4px;padding:8px 9px}}
+body.navc .burger{display:block}
+body.navc nav.menu{display:none;position:absolute;top:64px;left:0;right:0;background:rgba(255,255,255,.97)!important;padding:10px 18px;flex-direction:column;align-items:stretch;border-bottom:1px solid #e6e2f7}
+body.navc nav.menu.open{display:flex}
+body.navc nav.menu a{padding:11px 12px}
+body.navc nav.menu a.adminbtn,body.navc nav.menu a.userbtn{margin:6px 0 0}

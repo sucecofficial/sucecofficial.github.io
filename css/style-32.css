@@ -1,0 +1,18 @@
+/* v172 FAQ ask bar visible like screenshot + Emergency box fit-content only, top aligned, phone same smaller */
+.oh .o-ask{display:flex!important;align-items:center;gap:14px;width:100%;text-align:left;margin-top:14px;padding:16px 20px;border-radius:14px;border:1px solid rgba(231,84,200,.65)!important;background:linear-gradient(90deg,rgba(91,46,229,.28),rgba(194,24,158,.22))!important;color:#fff!important;font-weight:700;font-size:16px;cursor:pointer;box-sizing:border-box}
+.oh .o-ask:hover{text-decoration:none;border-color:#e754c8!important;box-shadow:0 0 0 1px rgba(231,84,200,.55),0 14px 34px rgba(194,24,158,.25)}
+.oh .o-ask-ic{flex:0 0 40px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#5b2ee5,#c2189e);color:#fff;font-size:20px;box-shadow:0 0 18px rgba(194,24,158,.55)}
+.oh .o-ask-ic svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.oh .o-ask-tx{flex:1;min-width:0}
+.oh .o-ask-ar{flex:0 0 auto;font-size:18px;color:#f0abfc}
+html[data-theme="light"] .oh .o-ask,body.day .oh .o-ask{background:linear-gradient(90deg,rgba(91,46,229,.12),rgba(194,24,158,.10))!important;color:#1c1033!important}
+.oh #s-contact .o-contact-grid{align-items:start!important}
+.oh #s-contact .o-sos{align-self:start!important;height:auto!important;min-height:0!important}
+.oh #s-contact .o-sos p{line-height:1.7}
+@media(max-width:820px){
+.oh .o-ask{gap:10px;padding:12px 14px;font-size:13.5px;border-radius:12px}
+.oh .o-ask-ic{flex-basis:32px;width:32px;height:32px;font-size:16px}
+.oh .o-ask-ic svg{width:18px;height:18px}
+.oh #s-contact .o-contact-grid{align-items:start!important}
+.oh #s-contact .o-sos{align-self:start!important;height:auto!important;min-height:0!important}
+}

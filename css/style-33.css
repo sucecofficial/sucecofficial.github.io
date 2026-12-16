@@ -1,0 +1,70 @@
+/* v175 event detail: poster left, title/prize/fee right, timer above details, details left + resources right, phone same smaller */
+.ev9-detail{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important;grid-template-areas:"ban head" "timer timer" "details res" "fb fb"!important;gap:22px 28px;align-items:start}
+.ev9-detail .ev9-ban-w{grid-area:ban;min-width:0}
+.ev9-detail .ev9-head{grid-area:head;min-width:0}
+.ev9-detail .ev9-timer{grid-area:timer;min-width:0}
+.ev9-detail .ev9-details{grid-area:details;min-width:0}
+.ev9-detail .ev9-res{grid-area:res;min-width:0}
+.ev9-detail .ev9-fb{grid-area:fb;min-width:0}
+.ev9-detail.ev9-noban{grid-template-areas:"head head" "timer timer" "details res" "fb fb"!important}
+.ev9-detail .ev9-ban{aspect-ratio:4/3;object-fit:contain;border:1px solid #e3def8;box-sizing:border-box}
+.ev9-detail .ev9-desc{line-height:1.7;margin:10px 0 0}
+.ev9-detail .ev9-stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:18px 0 14px}
+.ev9-detail .ev9-stat{min-width:0}
+.ev9-detail .ev9-v{overflow-wrap:anywhere}
+.ev9-detail .ev9-timer .evt{margin:0}
+.ev9-detail .ev9-timer:empty{display:none}
+.ev9-detail .ev9-fb{background:#fff;border:1px solid #e3def8;border-radius:16px;padding:16px 18px}
+.ev9-detail .ev9-fb a{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border:1px solid #d9d4f3;border-radius:10px;font-weight:600;color:#241A6E;text-decoration:none}
+.ev9-detail .ev9-fb a:hover{border-color:#B3379F;color:#B3379F}
+.ev9-detail .ev9-fb-ic{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1877f2;color:#fff;font-weight:700;font-size:15px;line-height:1}
+html[data-theme="dark"] .ev9-detail .ev9-ban{background:#171d29;border-color:#2b3345}
+html[data-theme="dark"] .ev9-detail .ev9-fb{background:rgba(23,29,41,.72);border-color:#2b3345}
+html[data-theme="dark"] .ev9-detail .ev9-fb a{border-color:#2b3345;color:#e8ebf2}
+@media(max-width:859px){
+.ev9-detail{gap:14px 12px}
+.ev9-detail .ev9-h{font-size:21px;margin:10px 0 6px}
+.ev9-detail .ev9-lead{font-size:13px;line-height:1.55}
+.ev9-detail .ev9-desc{font-size:12.5px;line-height:1.6;margin-top:8px}
+.ev9-detail .ev9-top{gap:8px}
+.ev9-detail .ev9-chip{font-size:11px;padding:6px 9px;border-radius:8px}
+.ev9-detail .ev9-dt{font-size:11.5px;gap:5px}
+.ev9-detail .ev9-stats{gap:8px;margin:12px 0 10px}
+.ev9-detail .ev9-stat{gap:8px;padding:10px}
+.ev9-detail .ev9-stat .ev9-ic{width:34px;height:34px}
+.ev9-detail .ev9-stat .muted{font-size:11px}
+.ev9-detail .ev9-v{font-size:15px}
+.ev9-detail .ev9-cta{padding:12px;font-size:14px;border-radius:11px}
+.ev9-detail .ev9-ch{font-size:12px;padding:10px 12px;gap:7px}
+.ev9-detail .ev9-row{gap:9px;padding:11px 12px}
+.ev9-detail .ev9-ri{width:30px;height:30px}
+.ev9-detail .ev9-row b{font-size:12.5px}
+.ev9-detail .ev9-pill{font-size:12px;padding:5px 9px;overflow-wrap:anywhere}
+.ev9-detail .ev9-file{gap:9px;padding:11px;margin:11px 12px}
+.ev9-detail .ev9-file .ev9-ic{width:34px;height:34px}
+.ev9-detail .ev9-file b{font-size:13px}
+.ev9-detail .ev9-file small{font-size:11.5px}
+.ev9-detail .ev9-dl{font-size:12px;padding:8px 12px}
+.ev9-detail .ev9-fb{padding:12px}
+.ev9-detail .ev9-fb a{font-size:13px;padding:10px 14px}
+.ev9-detail .evt{padding:10px 12px}
+.ev9-detail .evt .evt-c b{font-size:17px}
+}
+/* v175 premium icons + glow (preview v2): gradient chips like homepage, glow around every card, timer same premium design at small size */
+.ev9-detail .ev9-ic,.ev9-detail .ev9-ri{background:linear-gradient(135deg,#5b2ee5,#c2189e)!important;color:#fff!important;border-radius:13px;box-shadow:0 6px 18px rgba(194,24,158,.5)}
+.ev9-detail .ev9-ri{width:40px;height:40px}
+.ev9-detail .ev9-ch .ev9-ic,.ev9-detail .ev9-ch svg{color:#fff}
+.ev9-detail .ev9-ban,.ev9-detail .ev9-stat,.ev9-detail .ev9-box,.ev9-detail .ev9-file,.ev9-detail .ev9-fb,.ev9-detail .ev9-chip,.ev9-detail .ev9-cta{border:1px solid rgba(194,24,158,.55)!important;box-shadow:0 0 0 1px rgba(91,46,229,.22),0 0 22px rgba(194,24,158,.36),0 14px 34px rgba(0,0,0,.22)}
+.ev9-detail .ev9-stat{border-radius:16px;padding:16px;background:rgba(255,255,255,.05)}
+html:not([data-theme="dark"]) .ev9-detail .ev9-stat{background:#fff}
+.ev9-detail .ev9-timer .evt{max-width:none;width:100%;margin:0;border:1px solid rgba(194,24,158,.55)!important;box-shadow:0 0 0 1px rgba(91,46,229,.25),0 0 22px rgba(194,24,158,.38)}
+.ev9-detail .ev9-timer .evt-c b{font-size:clamp(24px,7cqw,36px)}
+.ev9-detail .ev9-dl{background:linear-gradient(135deg,#5b2ee5,#c2189e)!important;color:#fff!important;box-shadow:0 6px 16px rgba(194,24,158,.45)}
+@media(max-width:859px){.ev9-detail .ev9-ri{width:30px;height:30px;border-radius:10px}.ev9-detail .ev9-stat{padding:10px}.ev9-detail .ev9-timer .evt-c b{font-size:24px}}
+
+/* v175 preview v3: laptop timer full length from Event Details left edge; hover/click feel like live site */
+.ev9-detail .ev9-ban,.ev9-detail .ev9-stat,.ev9-detail .ev9-box,.ev9-detail .ev9-file,.ev9-detail .ev9-fb,.ev9-detail .ev9-chip,.ev9-detail .ev9-cta,.ev9-detail .ev9-timer .evt,.ev9-detail .ev9-dl,.ev9-detail .ev9-fb a{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.ev9-detail .ev9-ban:hover,.ev9-detail .ev9-stat:hover,.ev9-detail .ev9-box:hover,.ev9-detail .ev9-file:hover,.ev9-detail .ev9-fb:hover,.ev9-detail .ev9-chip:hover,.ev9-detail .ev9-cta:hover,.ev9-detail .ev9-timer .evt:hover{transform:translateY(-4px);border-color:#e754c8!important;box-shadow:0 0 0 1px rgba(231,84,200,.75),0 0 30px rgba(194,24,158,.55),0 18px 42px rgba(194,24,158,.30)}
+.ev9-detail .ev9-dl:hover,.ev9-detail .ev9-fb a:hover{transform:translateY(-2px);border-color:#e754c8!important;box-shadow:0 12px 28px rgba(194,24,158,.45)}
+.ev9-detail .ev9-ban:active,.ev9-detail .ev9-stat:active,.ev9-detail .ev9-box:active,.ev9-detail .ev9-file:active,.ev9-detail .ev9-fb:active,.ev9-detail .ev9-chip:active,.ev9-detail .ev9-cta:active,.ev9-detail .ev9-timer .evt:active,.ev9-detail .ev9-dl:active,.ev9-detail .ev9-fb a:active{transform:translateY(-1px) scale(.995);border-color:#e754c8!important;box-shadow:0 0 0 1px rgba(231,84,200,.85),0 0 34px rgba(194,24,158,.65),0 10px 26px rgba(194,24,158,.35)}
+@media(max-width:859px){.ev9-detail .ev9-timer .evt{max-width:560px;margin:0 auto}}
