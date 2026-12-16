@@ -248,7 +248,7 @@ scan();
  }
  document.addEventListener('error',function(e){if(e.target&&e.target.tagName==='IMG')fb(e.target)},true);
  function scan(){document.querySelectorAll('img').forEach(function(img){if(img.complete&&img.naturalWidth===0&&(img.getAttribute('src')||''))fb(img)})}
- new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});scan();setTimeout(scan,800);setTimeout(scan,2500);
+ var scanQueued=false;new MutationObserver(function(){if(scanQueued)return;scanQueued=true;requestAnimationFrame(function(){scanQueued=false;scan()})}).observe(document.documentElement,{childList:true,subtree:true});scan();setTimeout(scan,800);setTimeout(scan,2500);
 })();
 /* fix2: animated aurora + shooting stars on login (dark), full-screen */
 (function(){
@@ -258,7 +258,7 @@ scan();
   if(cv)return;cv=document.createElement('canvas');cv.id='sucec-aurora-fx';
   cv.style.cssText='position:fixed;inset:0;width:100vw;height:100dvh;z-index:0;pointer-events:none';
   document.body.appendChild(cv);
-  var ctx=cv.getContext('2d');
+  var ctx=cv.getContext&&cv.getContext('2d');if(!ctx){cv.remove();cv=null;return}
   function size(){cv.width=innerWidth;cv.height=innerHeight;
    stars=[];for(var i=0;i<90;i++)stars.push({x:Math.random()*cv.width,y:Math.random()*cv.height*.65,r:Math.random()*1.4+.4,p:Math.random()*6.28});}
   size();addEventListener('resize',size);
@@ -290,6 +290,6 @@ scan();
   var login=document.body.classList.contains('adm')&&document.querySelector('.adm-login')&&document.documentElement.dataset.theme==='dark';
   if(login)start();else stop();
  }
- new MutationObserver(check).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','data-theme']});
+ var checkQueued=false;new MutationObserver(function(){if(checkQueued)return;checkQueued=true;requestAnimationFrame(function(){checkQueued=false;check()})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','data-theme']});
  check();
 })();

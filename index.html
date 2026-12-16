@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <!-- ============================================================
-  Copyright (c) 2026 Md. Siyam Pathan / BD ThemeShop
-  Author: Md. Siyam Pathan (BD ThemeShop)
+  Copyright (c) 2026 Md. Siyam Pathan
+  Author: Md. Siyam Pathan
   Date: 2026-12-14
   Unauthorized copying/resale prohibited. All rights reserved.
 ============================================================ -->
@@ -35,7 +35,7 @@ window.__sucecReveal=function(){document.documentElement.classList.add('sucec-re
 <body class="is-home">
 <span id="bl-brand" style="display:none" data-title="Sonargaon University Civil Engineering Club"></span>
 <header class='top'><div class='wrap'>
- <a class='brand' href='/#home'><img id='logo' alt='logo' src='' style='display:none'/><span id='brandname' class='notranslate' translate='no'>SU Civil Engineering Club</span></a>
+ <a class='brand' href='/#home'><img id='logo' alt='SUCEC logo' src='images/img-c87dd82c47.jpg' style='display:block'/><span id='brandname' class='notranslate' translate='no'>Sonargaon University Civil Engineering Club</span></a>
  <button class='burger' id='burger' aria-label='Menu' onclick="document.getElementById('menu').classList.toggle('open')"></button>
  <nav class='menu' id='menu'>
   <a href='/#home'>Home</a><a href='/#about'>About</a><a href='/#home/activities'>Activities</a><a href='/#events'>Events</a><a href='/#home/courses'>Courses</a><a href='/#committee'>Committee</a><a href='/#faculty'>Faculty</a><a href='/#ambassadors'>Campus Ambassador</a><a href='/#home/gallery'>Gallery</a><a href='/#card'>Member ID</a><a href='/#contact'>Contact</a><a href='/#donate'>Donate</a>
@@ -52,7 +52,7 @@ window.__sucecReveal=function(){document.documentElement.classList.add('sucec-re
 
 <footer class='foot'><div class='wrap'>
  <div id='foot' class='foot-grid'></div>
- <div style='text-align:center;padding:14px 0 4px;font-size:13px;opacity:.85'>&#169; 2026 SUCEC &#8212; Sonargaon University Civil Engineering Club. Website by Md. Siyam Pathan / BD ThemeShop. All rights reserved.</div>
+ <div style='text-align:center;padding:14px 0 4px;font-size:13px;opacity:.85'>&#169; 2026 SUCEC &#8212; Sonargaon University Civil Engineering Club. Website by Md. Siyam Pathan. All rights reserved.</div>
  
 </div></footer>
 
@@ -62,5 +62,17 @@ window.__sucecReveal=function(){document.documentElement.classList.add('sucec-re
 <script src="js/app-extra.js"></script>
 <link rel="stylesheet" href="css/app-late.css">
 <script src="js/snow.js"></script>
+<script>
+/* fix3 watchdog: Loading kokhono atke thakbe na */
+window.__sucecBooted=false;
+setTimeout(function(){
+  var app=document.getElementById('app');
+  if(!app||window.__sucecBooted)return;
+  if(app.textContent.indexOf('Loading...')>-1){
+    if(typeof route==='function'){try{route();return}catch(e){}}
+    app.innerHTML="<div class='wrap' style='padding:60px 18px;text-align:center'><h2>SUCEC</h2><p>Page load hote deri hocche. Internet check kore abar try koro.</p><button class='btn' onclick='location.reload()'>Reload</button></div>";
+  }
+},6000);
+</script>
 </body>
 </html>

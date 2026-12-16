@@ -121,7 +121,9 @@ function QRC(el,o){lib('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qr
 function H2C(el,o){return lib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js').then(function(){return window.html2canvas(el,o)})}
 if(CFG.SUPABASE_URL.indexOf('http')===0){var pc=document.createElement('link');pc.rel='preconnect';pc.href=CFG.SUPABASE_URL;pc.crossOrigin='';document.head.appendChild(pc)}
 CFG.SUPABASE_URL = String(CFG.SUPABASE_URL || '').replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
-var sb = (CFG.SUPABASE_URL.indexOf('http') === 0) ? supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY) : null;
+var sb=null;var __blogCache={};
+function mkSb(){try{if(CFG.SUPABASE_URL.indexOf('http')===0&&typeof supabase!=='undefined'&&supabase.createClient){sb=supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY);return true}}catch(e){sb=null}return false}
+if(!mkSb()){(function retrySb(n){if(n>5)return;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js';s.onload=function(){if(mkSb()&&typeof route==='function'){try{route()}catch(e){}}else retrySb(n+1)};s.onerror=function(){setTimeout(function(){retrySb(n+1)},1500)};document.head.appendChild(s)})(0)}
 var $ = function(s){return document.querySelector(s)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function safeUrl(u){u=String(u||'').trim();return /^(https?:\/\/|data:image\/(png|jpe?g|webp|gif);base64,|\/?images\/[\w.\/-]+$)/i.test(u)&&u.indexOf('..')<0?esc(u):''}
@@ -224,7 +226,8 @@ function pPage(slug){
   setApp('<section class="sec"><div class="wrap"><div class="pgc" id="pgc">Loading...</div></div></section>');
   loadPages(function(P){var x=P.filter(function(y){return y.s===slug})[0];
     $('#pgc').innerHTML=x?'<h2 class="t">'+esc(x.t)+'</h2>'+cleanHtml(x.c):'<div class="msg bad">Page not found.</div>'})}
-function route(){closeModal();
+function route(){try{routeInner()}catch(e){try{var a=document.getElementById('app');if(a)a.innerHTML='<div class="wrap" style="padding:60px 18px;text-align:center"><h2>SUCEC</h2><p>Something went wrong loading this page.</p><button class="btn" onclick="location.reload()">Reload</button></div>'}catch(x){}}window.__sucecBooted=true}
+function routeInner(){closeModal();
   var h=(location.hash||'#home').slice(1).split('/'), p=h[0]||'home', arg=decodeURIComponent(h[1]||'');
   document.querySelectorAll('#menu a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='/#'+(p==='home'&&arg?p+'/'+arg:p))});
   $('#menu').classList.remove('open'); document.body.classList.toggle('adm',['admin','member','student','teacher'].indexOf(p)>-1); /* v27: sob portal ei home bar hide, rail ar upore uthbe na */
@@ -2353,12 +2356,12 @@ function evDirect(u){var m=/drive\.google\.com\/file\/d\/([\w-]+)/.exec(u)||(/dr
 function evRes(e){return String(e.resources||"").split(";").map(function(x){var p=x.split("|");return {t:(p[0]||"").trim(),u:(p[1]||"").trim(),d:(p[2]||"").trim(),prem:/^prem/i.test((p[3]||"").trim())}}).filter(function(r){return r.t&&/^https?:\/\//i.test(r.u)&&(!r.prem||CFG.PREMIUM_ENABLED)})}
 function evPost(o){return fetch(CFG.EVENT_URL,{method:"POST",body:JSON.stringify(o)}).then(function(r){return r.json()})}
 function evSyncSheet(d){if(!CFG.EVENT_URL)return;try{evPost({action:'event_sync',slug:evKey({title:d.title}),title:d.title}).catch(function(){})}catch(e){}}
-var EVCP=(function(){
+var EVCP=(function(){try{
   if(!CFG.EVENT_URL||String(CFG.EVENT_URL).indexOf("http")!==0)return Promise.resolve();
   return fetch(CFG.EVENT_URL).then(function(r){return r.json()}).then(function(j){
     if(j&&j.ok){EVCFG={};(j.events||[]).forEach(function(c){EVCFG[c.id]=c});EVINST=j.institutes||[]}
     var h=(location.hash||"#home").slice(1).split("/")[0]||"home";if(h==="home"||h==="events")route();
-  }).catch(function(){});
+  }).catch(function(){});}catch(e){return Promise.resolve()}
 })();
 function evFind(key){
   var k=evSlug(key),hit=(BEV||[]).filter(function(e){return evKey(e)===k})[0];
@@ -3037,15 +3040,15 @@ function feedBase(){return String(CFG.BLOG_URL||'').replace(/\/+$/,'')}
 var DRV_SNAP={};
 function driveSnap(label){
   if(!CFG.CONTENT_URL||String(CFG.CONTENT_URL).indexOf('http')!==0)return Promise.resolve(null);
-  if(!DRV_SNAP[label])DRV_SNAP[label]=fetch(CFG.CONTENT_URL+(CFG.CONTENT_URL.indexOf('?')>-1?'&':'?')+'type='+label).then(function(r){return r.json()}).catch(function(){return null});
+  if(!DRV_SNAP[label])try{DRV_SNAP[label]=fetch(CFG.CONTENT_URL+(CFG.CONTENT_URL.indexOf('?')>-1?'&':'?')+'type='+label).then(function(r){return r.json()}).catch(function(){return null})}catch(e){DRV_SNAP[label]=Promise.resolve(null)}
   return DRV_SNAP[label];
 }
 /* same answer shape as the Blogger feed. Blogger first; Drive Docs are always added; if Blogger cannot be reached the Drive copy is used */
 var __blogCache={};
-function blogJson(label,max){var ck=label+'/'+(max||40);if(__blogCache[ck])return __blogCache[ck];
+function blogJson(label,max){__blogCache=__blogCache||{};var ck=label+'/'+(max||40);if(__blogCache[ck])return __blogCache[ck];
   var url=feedBase()+'/feeds/posts/default/-/'+label+'?alt=json&max-results='+(max||40);
   var ctl=(typeof AbortController!=='undefined')?new AbortController():null;var tm=ctl?setTimeout(function(){ctl.abort()},5000):null;
-  var blog=fetch(url,ctl?{signal:ctl.signal}:undefined).then(function(r){if(tm)clearTimeout(tm);if(!r.ok)throw new Error('feed');return r.json()}).catch(function(){if(tm)clearTimeout(tm);return null});
+  var blog;try{blog=fetch(url,ctl?{signal:ctl.signal}:undefined)}catch(e){blog=Promise.resolve(null)};blog=blog.then(function(r){if(tm)clearTimeout(tm);if(!r.ok)throw new Error('feed');return r.json()}).catch(function(){if(tm)clearTimeout(tm);return null});
   var __bp=Promise.all([blog,driveSnap(label)]).then(function(a){
     var be=a[0]&&a[0].feed&&a[0].feed.entry?a[0].feed.entry:null,de=(a[1]&&a[1].feed&&a[1].feed.entry)||[];
     var list=be?be.concat(de.filter(function(e){return String(e.id.$t).indexOf('drive-')===0})):de;
