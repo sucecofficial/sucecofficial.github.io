@@ -70,7 +70,7 @@ setTimeout(function(){
   if(!app||window.__sucecBooted)return;
   if(app.textContent.indexOf('Loading...')>-1){
     if(typeof route==='function'){try{route();return}catch(e){}}
-    app.innerHTML="<div class='wrap' style='padding:60px 18px;text-align:center'><h2>SUCEC</h2><p>Page load hote deri hocche. Internet check kore abar try koro.</p><button class='btn' onclick='location.reload()'>Reload</button></div>";
+    app.innerHTML="<div class='wrap' style='padding:60px 18px;text-align:center'><h2>SUCEC</h2><p>The page is taking longer than usual to load. Please check your internet connection and try again.</p><button class='btn' onclick='location.reload()'>Reload</button></div>";
   }
 },6000);
 </script>
